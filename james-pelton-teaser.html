@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Pelton — AI Income Builders Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #FBF8F3;
+    --white: #FFFFFF;
+    --ink: #1A1208;
+    --ink-mid: #4A3F2F;
+    --muted: #9B8E7A;
+    --orange: #EA580C;
+    --orange-light: #FB923C;
+    --orange-pale: #FFF4ED;
+    --orange-border: rgba(234,88,12,0.15);
+    --rule: #E8E0D4;
+    --surface: #F3EDE2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 52px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .logo-text {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange-pale);
+    border: 1px solid var(--orange-border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange);
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 52px 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* big watermark */
+  .hero-wm {
+    position: absolute;
+    bottom: -40px;
+    right: -60px;
+    font-family: 'Fraunces', serif;
+    font-size: 420px;
+    font-weight: 900;
+    color: rgba(234,88,12,0.05);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: start;
+    flex: 1;
+  }
+
+  .hero-content {
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange-pale);
+    border: 1px solid var(--orange-border);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--orange);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: up 0.6s 0.1s forwards;
+  }
+
+  .hero-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(56px, 6.5vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: up 0.7s 0.2s forwards;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.78;
+    max-width: 520px;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: up 0.7s 0.32s forwards;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 17px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    opacity: 0;
+    animation: up 0.6s 0.44s forwards;
+  }
+  .btn:hover {
+    background: #C2410C;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(234,88,12,0.28);
+  }
+  .arr { transition: transform 0.2s; }
+  .btn:hover .arr { transform: translateX(4px); }
+
+  /* MEMBERSHIP CARD */
+  .card-wrap {
+    opacity: 0;
+    animation: up 0.8s 0.3s forwards;
+    flex-shrink: 0;
+  }
+
+  .membership-card {
+    width: 320px;
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(26,18,8,0.25);
+  }
+
+  .card-bg-circle {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(234,88,12,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card-chip {
+    width: 40px;
+    height: 30px;
+    background: linear-gradient(135deg, #E8B84B, #F5CC70);
+    border-radius: 5px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-club-name {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-member-name {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-member-title {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-bottom: 20px;
+  }
+
+  .card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-stat-n {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--orange-light);
+    line-height: 1;
+  }
+
+  .card-stat-l {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .card-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-since {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .card-badge {
+    background: var(--orange);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* hero bottom: rolling member count */
+  .hero-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+    margin-top: 60px;
+    opacity: 0;
+    animation: fadein 0.7s 0.9s forwards;
+  }
+
+  .member-count {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatars {
+    display: flex;
+  }
+
+  .av {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    margin-left: -10px;
+  }
+  .av:first-child { margin-left: 0; }
+  .av:nth-child(1) { background: #FDE68A; }
+  .av:nth-child(2) { background: #BBF7D0; }
+  .av:nth-child(3) { background: #BFDBFE; }
+  .av:nth-child(4) { background: #FED7AA; }
+  .av.more { background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; }
+
+  .count-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mid);
+  }
+  .count-text strong { color: var(--ink); }
+
+  .hero-promise {
+    display: flex;
+    gap: 32px;
+  }
+
+  .promise-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .promise-icon {
+    width: 22px;
+    height: 22px;
+    background: var(--orange-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* ── MIDDLE: THREE TRUTHS ── */
+  .truths {
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .truths-header {
+    padding: 60px 52px 44px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .truths-headline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 4.5vw, 66px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+  }
+  .truths-headline em { font-style: italic; color: var(--orange); }
+
+  .truths-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    max-width: 380px;
+  }
+
+  /* horizontal truth cards */
+  .truth-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: var(--rule);
+  }
+
+  .truth-card {
+    background: var(--bg);
+    padding: 48px 40px;
+    position: relative;
+    transition: background 0.25s;
+    overflow: hidden;
+  }
+  .truth-card:hover { background: var(--orange-pale); }
+
+  .truth-num {
+    font-family: 'Fraunces', serif;
+    font-size: 100px;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(26,18,8,0.05);
+    line-height: 1;
+    position: absolute;
+    top: 10px;
+    right: 16px;
+  }
+
+  .truth-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .truth-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .truth-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.8;
+  }
+
+  .truth-tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-pale);
+    padding: 5px 12px;
+    border-radius: 4px;
+  }
+
+  /* ── CLIFFHANGER ── */
+  .cliff {
+    padding: 110px 52px;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* dot pattern */
+  .cliff::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  /* big JP watermark */
+  .cliff-wm {
+    position: absolute;
+    bottom: -100px;
+    left: -40px;
+    font-family: 'Fraunces', serif;
+    font-size: 500px;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .cliff-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .cliff-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange-light);
+    margin-bottom: 20px;
+  }
+
+  .cliff-headline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 0.97;
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .cliff-headline em { font-style: italic; color: var(--orange-light); }
+
+  .cliff-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    max-width: 420px;
+  }
+  .cliff-body strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 17px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-light:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(234,88,12,0.35);
+  }
+
+  .cliff-note {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    margin-top: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  /* blurred community preview */
+  .community-preview {
+    position: relative;
+  }
+
+  .preview-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 12px;
+  }
+
+  .preview-window {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* window chrome */
+  .preview-chrome {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chrome-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .cd {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+  .cd:nth-child(1) { background: #EF4444; }
+  .cd:nth-child(2) { background: #F59E0B; }
+  .cd:nth-child(3) { background: #22C55E; }
+
+  .chrome-title {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.06em;
+    flex: 1;
+    text-align: center;
+  }
+
+  /* posts feed blurred */
+  .posts-feed {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    filter: blur(5px);
+    opacity: 0.2;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .post {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .post-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(234,88,12,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--orange-light);
+    flex-shrink: 0;
+  }
+
+  .post-body { flex: 1; }
+
+  .post-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 4px;
+  }
+
+  .post-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.5;
+  }
+
+  .post-win { color: var(--orange-light); font-weight: 600; }
+
+  .post-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .post-react {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* lock overlay */
+  .preview-overlay {
+    position: absolute;
+    inset: 0;
+    top: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(2px);
+    border-radius: 0 0 12px 12px;
+  }
+
+  .lock-emoji { font-size: 22px; }
+
+  .lock-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange-light);
+  }
+
+  .lock-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fadein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.on { opacity: 1; transform: none; }
+  .d1 { transition-delay: 0.12s; }
+  .d2 { transition-delay: 0.24s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">J</div>
+    <div>
+      <div class="logo-text">James Pelton</div>
+      <div class="logo-sub">AI Income Builders</div>
+    </div>
+  </div>
+  <div class="nav-pill">
+    <div class="nav-dot"></div>
+    Community Open
+  </div>
+</nav>
+
+<!-- ① HERO -->
+<section class="hero">
+  <div class="hero-wm">AI</div>
+
+  <div class="hero-top">
+    <div class="hero-content">
+      <div class="hero-badge">🤖 No Tech Background Required</div>
+      <h1 class="hero-headline">
+        Build Real<br>
+        Income With<br>
+        <em>AI —</em> Starting<br>
+        Today.
+      </h1>
+      <p class="hero-sub">
+        James Pelton shows everyday people how to use AI tools to create sustainable online income streams — no tech background required.
+      </p>
+      <a href="#" class="btn">
+        Join the AI Income Builders Club <span class="arr">→</span>
+      </a>
+    </div>
+
+    <!-- MEMBERSHIP CARD -->
+    <div class="card-wrap">
+      <div class="membership-card">
+        <div class="card-bg-circle"></div>
+        <div class="card-chip"></div>
+        <div class="card-club-name">AI Income Builders Club</div>
+        <div class="card-member-name">Member Access</div>
+        <div class="card-member-title">Unlimited · All Tools · Community Included</div>
+        <div class="card-divider"></div>
+        <div class="card-stats">
+          <div>
+            <div class="card-stat-n">20+</div>
+            <div class="card-stat-l">Years in Tech</div>
+          </div>
+          <div>
+            <div class="card-stat-n">7-Fig</div>
+            <div class="card-stat-l">Exit in 2020</div>
+          </div>
+          <div>
+            <div class="card-stat-n">100%</div>
+            <div class="card-stat-l">No Fluff Policy</div>
+          </div>
+          <div>
+            <div class="card-stat-n">$0</div>
+            <div class="card-stat-l">Tech Skills Needed</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-since">Member Since 2025</div>
+          <div class="card-badge">Active ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="member-count">
+      <div class="avatars">
+        <div class="av">M</div>
+        <div class="av">S</div>
+        <div class="av">R</div>
+        <div class="av">A</div>
+        <div class="av more">+K</div>
+      </div>
+      <div class="count-text">Join <strong>thousands of everyday people</strong> already building with AI</div>
+    </div>
+    <div class="hero-promise">
+      <div class="promise-item">
+        <div class="promise-icon">✓</div>
+        No tech background
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon">✓</div>
+        No fluff
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon">✓</div>
+        Real results
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ② THREE TRUTHS -->
+<section class="truths">
+  <div class="truths-header reveal">
+    <h2 class="truths-headline">
+      Why Most People<br>
+      Miss the <em>AI</em><br>
+      Opportunity.
+    </h2>
+    <p class="truths-body">
+      The AI revolution isn't coming — it's already here. But most people are sitting on the sidelines because nobody made it accessible. That's exactly what James built this community to fix.
+    </p>
+  </div>
+
+  <div class="truth-cards">
+    <div class="truth-card reveal">
+      <div class="truth-num">1</div>
+      <div class="truth-icon">😰</div>
+      <div class="truth-title">They think it's too technical</div>
+      <p class="truth-body">They see "AI" and assume they need a coding degree. James has zero interest in the theory — he teaches the exact clicks and prompts that get results for regular people.</p>
+      <div class="truth-tag">The Myth</div>
+    </div>
+
+    <div class="truth-card reveal d1">
+      <div class="truth-num">2</div>
+      <div class="truth-icon">⏳</div>
+      <div class="truth-title">They're waiting for the "right time"</div>
+      <p class="truth-body">The people winning with AI right now got in early — not because they were smarter, but because they started. Every month you wait is leverage you're handing to someone else.</p>
+      <div class="truth-tag">The Delay</div>
+    </div>
+
+    <div class="truth-card reveal d2">
+      <div class="truth-num">3</div>
+      <div class="truth-icon">🎲</div>
+      <div class="truth-title">They're learning from the wrong people</div>
+      <p class="truth-body">James isn't a YouTube hype guy — he's a 20+ year software developer who sold his business for 7 figures. When he explains AI income, it comes from someone who's built real businesses.</p>
+      <div class="truth-tag">The Source</div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ CLIFFHANGER -->
+<section class="cliff">
+  <div class="cliff-wm">JP</div>
+
+  <div class="cliff-inner">
+    <div class="reveal">
+      <div class="cliff-kicker">Inside the Club</div>
+      <h2 class="cliff-headline">
+        See What<br>
+        Members Are<br>
+        <em>Building.</em>
+      </h2>
+      <p class="cliff-body">
+        No fluff, no gatekeeping. <strong>James shares everything he knows</strong> — built from years of figuring out exactly how regular people can use AI to build real income online.
+      </p>
+      <a href="#" class="btn-light">Join the Community →</a>
+      <span class="cliff-note">No tech background required · Cancel anytime</span>
+    </div>
+
+    <!-- blurred community window -->
+    <div class="community-preview reveal d2">
+      <div class="preview-label">// community feed — members only</div>
+      <div class="preview-window">
+        <div class="preview-chrome">
+          <div class="chrome-dots">
+            <div class="cd"></div>
+            <div class="cd"></div>
+            <div class="cd"></div>
+          </div>
+          <div class="chrome-title">AI Income Builders Club</div>
+        </div>
+
+        <div class="posts-feed">
+          <div class="post">
+            <div class="post-av">M</div>
+            <div class="post-body">
+              <div class="post-name">Maria T.</div>
+              <div class="post-text">Just made <span class="post-win">$340 this week</span> using the AI writing workflow James showed in Tuesday's call. I've never coded anything in my life 🙌</div>
+              <div class="post-footer">
+                <div class="post-react">❤️ 47  💬 12</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="post">
+            <div class="post-av">D</div>
+            <div class="post-body">
+              <div class="post-name">Derek S.</div>
+              <div class="post-text">Month 2 in the club. Built my first AI automation and landed a <span class="post-win">$1,200 freelance gig</span> from it. This stuff is not hard once someone shows you how.</div>
+              <div class="post-footer">
+                <div class="post-react">🔥 89  💬 31</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="post">
+            <div class="post-av">P</div>
+            <div class="post-body">
+              <div class="post-name">Priya K.</div>
+              <div class="post-text">Stay-at-home mom here. Was terrified of AI. James made it so simple. Up to <span class="post-win">$800/month</span> now and growing 📈</div>
+              <div class="post-footer">
+                <div class="post-react">💛 112  💬 44</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-overlay">
+          <div class="lock-emoji">🔒</div>
+          <div class="lock-label">Members Only</div>
+          <div class="lock-sub">Join to access the full community</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('on')), { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
